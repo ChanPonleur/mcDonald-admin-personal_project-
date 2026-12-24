@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑商品</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1>编辑商品</h1>
+
+<form method="post" th:action="@{/admin/menu/update}" enctype="multipart/form-data" class="edit-form">
+    <input type="hidden" name="id" th:value="${menu.id}">
+    <input type="hidden" name="image" th:value="${menu.image}">
+    <label>名称 <input type="text" name="name" th:value="${menu.name}" required></label>
+    <label>分类 <input type="text" name="category" th:value="${menu.category}" required></label>
+    <label>描述 <textarea name="description" th:text="${menu.description}"></textarea></label>
+    <label>价格 <input type="number" name="price" step="0.01" min="0" th:value="${menu.price}" required></label>
+    <label>库存 <input type="number" name="stock" min="0" th:value="${menu.stock}" required></label>
+    <label>是否套餐
+        <select name="isCombo">
+            <option value="0" th:selected="${menu.isCombo == 0}">单品</option>
+            <option value="1" th:selected="${menu.isCombo == 1}">套餐</option>
+        </select>
+    </label>
+    <label>状态
+        <select name="status">
+            <option value="1" th:selected="${menu.status == 1}">上架</option>
+            <option value="0" th:selected="${menu.status == 0}">下架</option>
+        </select>
+    </label>
+    <label>排序 <input type="number" name="sort" th:value="${menu.sort}"></label>
+    <div th:if="${menu.image != null}">
+        <p>当前图片：</p>
+        <img th:src="@{${menu.image}}" alt="商品图片" class="edit-img">
+    </div>
+    <label>更换图片（不选则保留原图）
+        <input type="file" name="imageFile" accept=".png,.jpg,.jpeg,.gif,.webp">
+    </label>
+    <div class="dialog-actions">
+        <button type="submit">保存</button>
+        <a th:href="@{/admin/menu/detail(id=${menu.id})}">取消</a>
+    </div>
+</form>
+</body>
+</html>

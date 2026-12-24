@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品详情</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1 th:text="${menu.name}">商品详情</h1>
+
+<div class="detail-card">
+    <img th:if="${menu.image != null}" th:src="@{${menu.image}}" alt="商品图片" class="detail-img">
+    <dl>
+        <dt>数列</dt><dd th:text="${menu.id}"></dd>
+        <dt>分类</dt><dd th:text="${menu.category}"></dd>
+        <dt>描述</dt><dd th:text="${menu.description}"></dd>
+        <dt>价格</dt><dd th:text="${menu.price}"></dd>
+        <dt>库存</dt><dd th:text="${menu.stock}"></dd>
+        <dt>累计销量</dt><dd th:text="${menu.sales}"></dd>
+        <dt>是否是套餐</dt><dd th:text="${menu.combo ? '套餐' : '单品'}"></dd>
+        <dt>状态</dt><dd th:text="${menu.status == 1 ? '上架' : '下架'}"></dd>
+        <dt>排序</dt><dd th:text="${menu.sort}"></dd>
+    </dl>
+</div>
+
+<div class="actions">
+    <a th:href="@{/admin/menu/edit(id=${menu.id})}">
+        <button type="button">编辑</button>
+    </a>
+    <form method="post" th:action="@{/admin/menu/status}"
+          onsubmit="return confirm('确认更改上下架状态？')">
+        <input type="hidden" name="id" th:value="${menu.id}">
+        <input type="hidden" name="status" th:value="${menu.status == 1 ? 0 : 1}">
+        <button type="submit" th:text="${menu.status == 1 ? '下架' : '上架'}"></button>
+    </form>
+    <form method="post" th:action="@{/admin/menu/delete}"
+          onsubmit="return confirm('确认删除该商品？')">
+        <input type="hidden" name="id" th:value="${menu.id}">
+        <button type="submit" class="danger">删除</button>
+    </form>
+    <a th:href="@{/admin/menu}">返回列表</a>
+</div>
+</body>
+</html>

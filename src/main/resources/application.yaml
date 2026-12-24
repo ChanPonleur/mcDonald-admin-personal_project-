@@ -3,3 +3,6 @@ spring:
     name: McDonald-admin
   profiles:
     active: dev
+
+app:
+  upload-dir: upload/img/menu

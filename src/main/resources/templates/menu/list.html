@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品管理</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1>商品管理</h1>
+
+<div class="toolbar">
+    <form method="get" th:action="@{/admin/menu}" class="search-form">
+        <select name="category">
+            <option value="">全部分类</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                    th:selected="${c == category}"></option>
+        </select>
+        <input type="text" name="keyword" placeholder="商品名称关键词" th:value="${keyword}">
+        <button type="submit">搜索</button>
+    </form>
+    <button type="button" onclick="openAddDialog()">新增商品</button>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>数列</th>
+        <th>名称</th>
+        <th>分类</th>
+        <th>价格</th>
+        <th>库存</th>
+        <th>是否是套餐</th>
+        <th>状态</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${menus}" th:data-href="@{/admin/menu/detail(id=${m.id})}"
+        onclick="location.href=this.dataset.href" class="clickable-row">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.category}"></td>
+        <td th:text="${m.price}"></td>
+        <td th:text="${m.stock}"></td>
+        <td th:text="${m.isCombo == 1 ? '套餐' : '单品'}"></td>
+        <td th:text="${m.status == 1 ? '上架' : '下架'}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(menus)}">
+        <td colspan="7" class="empty">暂无商品</td>
+    </tr>
+    </tbody>
+</table>
+
+<div id="addDialog" class="dialog-mask">
+    <div class="dialog">
+        <h2>新增商品</h2>
+        <form method="post" th:action="@{/admin/menu/add}" enctype="multipart/form-data">
+            <label>名称 <input type="text" name="name" required></label>
+            <label>分类 <input type="text" name="category" required placeholder="手写分类，如：汉堡"></label>
+            <label>描述 <textarea name="description"></textarea></label>
+            <label>价格 <input type="number" name="price" step="0.01" min="0" required></label>
+            <label>库存 <input type="number" name="stock" min="0" value="0" required></label>
+            <label>是否套餐
+                <select name="isCombo">
+                    <option value="0">单品</option>
+                    <option value="1">套餐</option>
+                </select>
+            </label>
+            <label>排序 <input type="number" name="sort" value="0"></label>
+            <label>图片 <input type="file" name="imageFile" accept=".png,.jpg,.jpeg,.gif,.webp"></label>
+            <input type="hidden" name="sales" value="0">
+            <input type="hidden" name="status" value="1">
+            <div class="dialog-actions">
+                <button type="submit">提交</button>
+                <button type="button" onclick="closeAddDialog()">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openAddDialog() {
+        document.getElementById('addDialog').style.display = 'flex';
+    }
+
+    function closeAddDialog() {
+        document.getElementById('addDialog').style.display = 'none';
+    }
+</script>
+</body>
+</html>
