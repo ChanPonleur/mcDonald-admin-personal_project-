@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: McDonald-admin
+  profiles:
+    active: dev
