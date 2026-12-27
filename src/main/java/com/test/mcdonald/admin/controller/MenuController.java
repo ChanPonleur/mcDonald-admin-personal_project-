@@ -18,6 +18,11 @@ public class MenuController {
         this.menuService = menuService;
     }
 
+    @GetMapping("/")
+    public String index() {
+        return "forward:/index.html";
+    }
+
     @GetMapping("/admin/menu")
     public String showOrUpdateTable(@RequestParam(required = false) String category,
                                     @RequestParam(required = false) String keyword,

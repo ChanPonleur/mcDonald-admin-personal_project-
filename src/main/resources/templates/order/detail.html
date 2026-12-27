@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>订单详情</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1 th:text="'订单详情 - ' + ${order.orderNo}">订单详情</h1>
+
+<div class="detail-card">
+    <dl>
+        <dt>订单编号</dt><dd th:text="${order.orderNo}"></dd>
+        <dt>用户编号</dt><dd th:text="${order.userId}"></dd>
+        <dt>用户名</dt><dd th:text="${order.username}"></dd>
+        <dt>订单类型</dt><dd th:text="${order.orderType == 2 ? '外送' : '到店自取'}"></dd>
+        <dt>商品总额</dt><dd th:text="${order.totalAmount}"></dd>
+        <dt>配送费</dt><dd th:text="${order.deliveryFee}"></dd>
+        <dt>实付金额</dt><dd th:text="${order.payAmount}"></dd>
+        <dt>订单状态</dt>
+        <dd>
+            <span th:if="${order.status == 0}" class="status-doing">制作中</span>
+            <span th:unless="${order.status == 0}" class="status-done">已完成</span>
+        </dd>
+        <dt>完成时间</dt>
+        <dd th:text="${order.finishTime != null ? #strings.replace(order.finishTime, 'T', ' ') : '-'}"></dd>
+        <dt>收货人</dt><dd th:text="${order.receiverName}"></dd>
+        <dt>收货人手机</dt><dd th:text="${order.receiverPhone}"></dd>
+        <dt>收货地址</dt><dd th:text="${order.address}"></dd>
+        <dt>备注</dt><dd th:text="${order.remark}"></dd>
+        <dt>创建时间</dt><dd th:text="${order.createTime != null ? #strings.replace(order.createTime, 'T', ' ') : '-'}"></dd>
+        <dt>更新时间</dt><dd th:text="${order.updateTime != null ? #strings.replace(order.updateTime, 'T', ' ') : '-'}"></dd>
+    </dl>
+</div>
+
+<h2>菜品</h2>
+<table>
+    <thead>
+    <tr>
+        <th>商品名称</th>
+        <th>数量</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${details}">
+        <td th:text="${d.menuName}"></td>
+        <td th:text="${d.quantity}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(details)}">
+        <td colspan="2" class="empty">暂无菜品</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="actions">
+    <button type="button" onclick="history.back()">返回</button>
+    <form th:action="@{/admin/order/ready}" method="post">
+        <input type="hidden" name="id" th:value="${order.id}">
+        <button type="submit" th:disabled="${order.status == 1}">出餐</button>
+    </form>
+    <form th:action="@{/admin/order/delete}" method="post">
+        <input type="hidden" name="id" th:value="${order.id}">
+        <button type="submit" class="danger">删除</button>
+    </form>
+</div>
+</body>
+</html>

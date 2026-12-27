@@ -18,7 +18,10 @@
         <input type="text" name="keyword" placeholder="商品名称关键词" th:value="${keyword}">
         <button type="submit">搜索</button>
     </form>
-    <button type="button" onclick="openAddDialog()">新增商品</button>
+    <div class="toolbar-buttons">
+        <button type="button" onclick="openAddDialog()">新增商品</button>
+        <a th:href="@{/}"><button type="button">返回</button></a>
+    </div>
 </div>
 
 <table>

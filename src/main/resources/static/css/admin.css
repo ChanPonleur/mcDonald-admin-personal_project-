@@ -21,6 +21,11 @@ h1 {
     gap: 8px;
 }
 
+.toolbar-buttons {
+    display: flex;
+    gap: 8px;
+}
+
 select, input[type="text"], input[type="number"], textarea {
     padding: 6px 8px;
     border: 1px solid #ccc;
@@ -58,6 +63,15 @@ th {
 
 .clickable-row {
     cursor: pointer;
+}
+
+.status-doing {
+    color: #c8252c;
+    font-weight: bold;
+}
+
+.status-done {
+    color: #000;
 }
 
 .clickable-row:hover {

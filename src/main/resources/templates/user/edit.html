@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑用户</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1>编辑用户</h1>
+
+<form method="post" th:action="@{/admin/userctrl/update}" class="edit-form">
+    <input type="hidden" name="id" th:value="${user.id}">
+    <label>昵称 <input type="text" name="username" th:value="${user.username}" required></label>
+    <label>密码 <input type="text" name="password" th:value="${user.password}" required></label>
+    <label>手机号 <input type="text" name="phone" th:value="${user.phone}" required></label>
+    <label>性别
+        <select name="gender">
+            <option value="0" th:selected="${user.gender == 0}">未知</option>
+            <option value="1" th:selected="${user.gender == 1}">男</option>
+            <option value="2" th:selected="${user.gender == 2}">女</option>
+        </select>
+    </label>
+    <label>默认收货地址 <input type="text" name="address" th:value="${user.address}"></label>
+    <label>账户余额 <input type="number" name="balance" step="0.01" min="0" th:value="${user.balance}" required></label>
+    <div class="dialog-actions">
+        <a th:href="@{/admin/userctrl}">
+            <button type="button">返回</button>
+        </a>
+        <button type="submit">提交</button>
+    </div>
+</form>
+</body>
+</html>

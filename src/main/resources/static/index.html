@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>McDonald 管理端</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            margin: 24px auto;
+            max-width: 960px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        .modules {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modules a {
+            padding: 6px 14px;
+            border: 1px solid #c8252c;
+            border-radius: 4px;
+            background: #c8252c;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modules a:hover {
+            background: #a31d24;
+        }
+    </style>
+</head>
+<body>
+<h1>McDonald 管理端</h1>
+
+<div class="modules">
+    <a href="/admin/menu">商品管理</a>
+    <a href="/admin/userctrl">用户管理</a>
+    <a href="/admin/order">订单管理</a>
+</div>
+</body>
+</html>

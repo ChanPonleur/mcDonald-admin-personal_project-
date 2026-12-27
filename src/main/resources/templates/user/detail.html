@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户详情</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<h1 th:text="'用户详情 - ' + ${user.username}">用户详情</h1>
+
+<div class="detail-card">
+    <dl>
+        <dt>数列</dt><dd th:text="${user.id}"></dd>
+        <dt>昵称</dt><dd th:text="${user.username}"></dd>
+        <dt>手机号</dt><dd th:text="${user.phone}"></dd>
+        <dt>性别</dt><dd th:text="${user.gender == 1 ? '男' : user.gender == 2 ? '女' : '未知'}"></dd>
+        <dt>默认收货地址</dt><dd th:text="${user.address}"></dd>
+        <dt>账户余额</dt><dd th:text="${user.balance}"></dd>
+    </dl>
+</div>
+
+<div class="actions">
+    <a th:href="@{/admin/userctrl}">
+        <button type="button">返回</button>
+    </a>
+    <a th:href="@{/admin/userctrl(dialog='edit',id=${user.id})}">
+        <button type="button">编辑</button>
+    </a>
+</div>
+</body>
+</html>
